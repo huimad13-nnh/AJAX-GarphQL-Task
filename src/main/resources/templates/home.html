@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::main}, ~{::script})}">
+<head><title>Trang chủ</title></head>
+<body>
+<main class="row g-4">
+  <aside class="col-md-3">
+    <h2 class="h5">Danh mục</h2>
+    <div id="categoryList" class="list-group"></div>
+  </aside>
+  <section class="col-md-9">
+    <h1 class="h4 mb-3" id="productHeading">Tất cả sản phẩm</h1>
+    <div id="productGrid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3"></div>
+  </section>
+</main>
+<script th:src="@{/js/home.js}"></script>
+</body>
+</html>

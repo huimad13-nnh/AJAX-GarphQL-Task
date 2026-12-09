@@ -1,0 +1,31 @@
+type Category { id: ID!, categoryName: String!, images: String, products: [Product] }
+type Product  { id: ID!, title: String!, description: String, price: Float!,
+                quantity: Int, images: String, category: Category }
+
+type ProductPage  { content: [Product]!, totalElements: Int!, totalPages: Int!, number: Int!, size: Int! }
+type CategoryPage { content: [Category]!, totalElements: Int!, totalPages: Int!, number: Int!, size: Int! }
+
+input CategoryInput { categoryName: String!, images: String }
+input ProductInput  { title: String!, description: String, price: Float!, quantity: Int,
+                      images: String, categoryId: ID! }
+
+type Query {
+  # Home
+  productsSortedByPrice: [Product]!
+  productsByCategory(categoryId: ID!): [Product]!
+  categories: [Category]!
+  # Admin
+  categoryById(id: ID!): Category
+  searchCategories(keyword: String, page: Int = 0, size: Int = 5): CategoryPage!
+  productById(id: ID!): Product
+  searchProducts(keyword: String, page: Int = 0, size: Int = 5): ProductPage!
+}
+
+type Mutation {
+  createCategory(input: CategoryInput!): Category!
+  updateCategory(id: ID!, input: CategoryInput!): Category!
+  deleteCategory(id: ID!): Boolean!
+  createProduct(input: ProductInput!): Product!
+  updateProduct(id: ID!, input: ProductInput!): Product!
+  deleteProduct(id: ID!): Boolean!
+}
